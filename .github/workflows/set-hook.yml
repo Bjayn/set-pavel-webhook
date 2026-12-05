@@ -1,7 +1,7 @@
 name: Set Telegram Webhook
 
 on:
-  workflow_dispatch: # Allows manual trigger
+  workflow_dispatch:
 
 jobs:
   build:
@@ -9,4 +9,8 @@ jobs:
     steps:
       - name: Send Webhook Command
         run: |
-          curl -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/setWebhook?url=${{ vars.WORKER_URL }}"
+          echo "Setting webhook..."
+          curl -s -X POST \
+            "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/setWebhook" \
+            --data-urlencode "url=https://pavel-proxy.ndahigezeyvanarnaud1998.workers.dev" \
+            --data-urlencode "drop_pending_updates=true"
